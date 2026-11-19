@@ -210,6 +210,28 @@ const HeroSection = () => (
       </div>
     </div>
 
+    <div
+      role="status"
+      aria-live="polite"
+      className="absolute inset-0 z-10 flex items-center justify-center bg-text/30 px-4 backdrop-blur-md pointer-events-none"
+    >
+      <div className="relative w-full max-w-sm overflow-hidden rounded-[2rem] border border-white/25 bg-primary/80 px-8 py-8 text-center shadow-2xl shadow-text/30 backdrop-blur-xl sm:px-12 sm:py-10">
+        <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent" />
+        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-accent shadow-inner shadow-white/10">
+          <PawPrint className="h-7 w-7" aria-hidden="true" />
+        </div>
+        <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/70">
+          Something special is on its way
+        </p>
+        <p className="bg-gradient-to-r from-white via-surface to-accent bg-clip-text text-4xl font-black tracking-tight text-transparent sm:text-5xl">
+          Coming Soon
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-white/75 sm:text-base">
+          A fresh new home for happy pets is almost here.
+        </p>
+      </div>
+    </div>
+
     <div className="absolute bottom-0 left-0 right-0 h-8 sm:h-12 bg-gradient-to-t from-surface to-transparent pointer-events-none" />
   </section>
 );
@@ -370,7 +392,7 @@ const HomePage = () => {
       {/* Categories */}
       <section className="py-12 sm:py-16 lg:py-20 bg-surface scroll-mt-20" id="categories">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8 sm:mb-12">
+          <div className="taext-center mb-8 sm:mb-12">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-text mb-2 sm:mb-3">
               Shop by Category
             </h2>
