@@ -50,13 +50,13 @@ export default function RegisterPage() {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
-    
+
     // Clear error when user starts typing
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: "" }));
     }
   };
-const API = process.env.REACT_APP_API_URL;
+  const API = process.env.REACT_APP_API_URL;
   // Handle blur for validation
   const handleBlur = (e) => {
     const { name, value } = e.target;
@@ -78,14 +78,14 @@ const API = process.env.REACT_APP_API_URL;
   // Submit
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     // Validate all fields
     const newErrors = {};
     Object.keys(formData).forEach((key) => {
       const error = validateField(key, formData[key]);
       if (error) newErrors[key] = error;
     });
-    
+
     setErrors(newErrors);
     setTouched({
       fullName: true,
@@ -96,28 +96,48 @@ const API = process.env.REACT_APP_API_URL;
 
     if (Object.keys(newErrors).length === 0) {
       setIsSubmitting(true);
+
       try {
         const payload = {
           fullName: formData.fullName.trim(),
-          email: formData.email,
           password: formData.password,
           usersCategory: "CUSTOMER",
-          addressEmbeddable: { email: formData.email },
+          addressEmbeddable: {
+            email: formData.email.trim()
+          }
         };
-        await axios.post(`${API}/api/users/register`, payload);
+
+        const response = await axios.post(
+          `${API}/api/users/register`,
+          payload
+        );
+
+        console.log("Registration successful:", response.data);
+
         setIsRegistered(true);
 
         setTimeout(() => {
           window.location.href = "/login";
         }, 2000);
+
       } catch (error) {
         console.error("Registration failed:", error);
+
+        const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          "Failed to register. Please try again.";
+
         setErrors({
-          submit: error.response?.data?.message || "Failed to register. Please try again.",
+          submit: typeof message === "string"
+            ? message
+            : "Failed to register. Please try again."
         });
+
       } finally {
         setIsSubmitting(false);
       }
+
     }
   };
 
@@ -186,13 +206,13 @@ const API = process.env.REACT_APP_API_URL;
 
       <div className="relative flex flex-col lg:flex-row w-full max-w-5xl rounded-3xl overflow-hidden shadow-2xl bg-surface my-2 border border-border/40">
         {/* LEFT Gradient Panel */}
-        <div 
+        <div
           className="hidden lg:flex lg:w-1/2 relative"
           style={{ background: `linear-gradient(135deg, ${COLORS.gradient.from}, ${COLORS.gradient.to})` }}
         >
           {/* Subtle overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
-          
+
           <div className="relative flex flex-col justify-between p-10 text-surface z-10">
             <div>
               {/* Logo */}
@@ -270,13 +290,12 @@ const API = process.env.REACT_APP_API_URL;
                   value={formData.fullName}
                   onChange={handleChange}
                   onBlur={handleBlur}
-                  className={`w-full px-4 py-2.5 text-sm rounded-xl border-2 transition-all focus:outline-none bg-surface text-text ${
-                    errors.fullName
+                  className={`w-full px-4 py-2.5 text-sm rounded-xl border-2 transition-all focus:outline-none bg-surface text-text ${errors.fullName
                       ? "border-red-300 bg-red-50 focus:border-red-500"
                       : touched.fullName && !errors.fullName
-                      ? "border-green-300 bg-green-50 focus:border-green-500"
-                      : "border-border focus:border-primary focus:ring-2 focus:ring-secondary/50"
-                  }`}
+                        ? "border-green-300 bg-green-50 focus:border-green-500"
+                        : "border-border focus:border-primary focus:ring-2 focus:ring-secondary/50"
+                    }`}
                 />
                 {errors.fullName && (
                   <p className="text-xs text-red-600 mt-1">{errors.fullName}</p>
@@ -295,13 +314,12 @@ const API = process.env.REACT_APP_API_URL;
                   value={formData.email}
                   onChange={handleChange}
                   onBlur={handleBlur}
-                  className={`w-full px-4 py-2.5 text-sm rounded-xl border-2 transition-all focus:outline-none bg-surface text-text ${
-                    errors.email
+                  className={`w-full px-4 py-2.5 text-sm rounded-xl border-2 transition-all focus:outline-none bg-surface text-text ${errors.email
                       ? "border-red-300 bg-red-50 focus:border-red-500"
                       : touched.email && !errors.email
-                      ? "border-green-300 bg-green-50 focus:border-green-500"
-                      : "border-border focus:border-primary focus:ring-2 focus:ring-secondary/50"
-                  }`}
+                        ? "border-green-300 bg-green-50 focus:border-green-500"
+                        : "border-border focus:border-primary focus:ring-2 focus:ring-secondary/50"
+                    }`}
                 />
                 {errors.email && (
                   <p className="text-xs text-red-600 mt-1">{errors.email}</p>
@@ -321,13 +339,12 @@ const API = process.env.REACT_APP_API_URL;
                     value={formData.password}
                     onChange={handleChange}
                     onBlur={handleBlur}
-                    className={`w-full px-4 py-2.5 pr-12 text-sm rounded-xl border-2 transition-all focus:outline-none bg-surface text-text ${
-                      errors.password
+                    className={`w-full px-4 py-2.5 pr-12 text-sm rounded-xl border-2 transition-all focus:outline-none bg-surface text-text ${errors.password
                         ? "border-red-300 bg-red-50 focus:border-red-500"
                         : touched.password && !errors.password
-                        ? "border-green-300 bg-green-50 focus:border-green-500"
-                        : "border-border focus:border-primary focus:ring-2 focus:ring-secondary/50"
-                    }`}
+                          ? "border-green-300 bg-green-50 focus:border-green-500"
+                          : "border-border focus:border-primary focus:ring-2 focus:ring-secondary/50"
+                      }`}
                   />
                   <button
                     type="button"
@@ -359,13 +376,12 @@ const API = process.env.REACT_APP_API_URL;
                     value={formData.confirmPassword}
                     onChange={handleChange}
                     onBlur={handleBlur}
-                    className={`w-full px-4 py-2.5 pr-12 text-sm rounded-xl border-2 transition-all focus:outline-none bg-surface text-text ${
-                      errors.confirmPassword
+                    className={`w-full px-4 py-2.5 pr-12 text-sm rounded-xl border-2 transition-all focus:outline-none bg-surface text-text ${errors.confirmPassword
                         ? "border-red-300 bg-red-50 focus:border-red-500"
                         : touched.confirmPassword && !errors.confirmPassword
-                        ? "border-green-300 bg-green-50 focus:border-green-500"
-                        : "border-border focus:border-primary focus:ring-2 focus:ring-secondary/50"
-                    }`}
+                          ? "border-green-300 bg-green-50 focus:border-green-500"
+                          : "border-border focus:border-primary focus:ring-2 focus:ring-secondary/50"
+                      }`}
                   />
                   <button
                     type="button"
@@ -388,11 +404,10 @@ const API = process.env.REACT_APP_API_URL;
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={`w-full py-3 rounded-xl text-surface font-semibold text-sm transition-all ${
-                  isSubmitting
+                className={`w-full py-3 rounded-xl text-surface font-semibold text-sm transition-all ${isSubmitting
                     ? "bg-secondary text-textMuted cursor-not-allowed"
                     : "bg-primary hover:bg-primary/90 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]"
-                }`}
+                  }`}
               >
                 {isSubmitting ? (
                   <div className="flex justify-center items-center gap-2">
