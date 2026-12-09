@@ -156,6 +156,37 @@ const AddProduct = () => {
     }
   };
 
+  const handleCategoryChange = async (e) => {
+    const categoryId = e.target.value;
+
+    // Update selected category
+    setFormData((prev) => ({
+      ...prev,
+      categoryId,
+      productSubCategoryId: "",
+    }));
+
+    // Clear previous subcategories
+    setSubCategories([]);
+
+    if (!categoryId) return;
+
+    try {
+      const response = await api.get(
+        `/admin/categories/${categoryId}/subcategories`
+      );
+
+      setSubCategories(response.data);
+
+    } catch (error) {
+      console.error(
+        "Failed to fetch subcategories:",
+        error.response?.status,
+        error.response?.data
+      );
+    }
+  };
+
   return (
     <div>
       <form
@@ -271,23 +302,12 @@ const AddProduct = () => {
             <select
               name="categoryId"
               value={formData.categoryId || ""}
-              onChange={(e) => {
-                const selectedId = e.target.value;
-                setFormData({
-                  ...formData,
-                  categoryId: selectedId,
-                  productSubCategoryId: "",
-                });
-
-                const selectedCat = categories.find(
-                  (cat) => cat.id === Number(selectedId)
-                );
-                setSubCategories(selectedCat?.subCategories || []);
-              }}
+              onChange={handleCategoryChange}
               className="w-full p-2 border border-border bg-surface text-text rounded mt-1 focus:outline-none focus:ring-2 focus:ring-primary"
               required
             >
               <option value="">Select Category</option>
+
               {categories.map((cat) => (
                 <option key={cat.id} value={cat.id}>
                   {cat.categoryName}
