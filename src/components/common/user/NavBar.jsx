@@ -147,10 +147,10 @@ const useLockBodyScroll = (lock) => {
 
 const UserAvatar = ({ name, size = "sm" }) => {
   const initial = name ? name[0].toUpperCase() : "U";
-  const sizeClasses = size === "sm" 
-    ? "h-7 w-7 text-xs" 
+  const sizeClasses = size === "sm"
+    ? "h-7 w-7 text-xs"
     : "h-9 w-9 text-sm";
-  
+
   return (
     <div className={`${sizeClasses} rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-surface font-semibold flex-shrink-0`}>
       {initial}
@@ -168,11 +168,10 @@ const NavLink = ({ item, isActive, onClick }) => (
   <Link
     to={item.href}
     onClick={onClick}
-    className={`relative px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
-      isActive
+    className={`relative px-3 py-2 text-sm font-medium rounded-lg transition-colors ${isActive
         ? "text-primary bg-secondary/30 font-semibold"
         : "text-text hover:text-primary hover:bg-secondary/20"
-    }`}
+      }`}
     aria-current={isActive ? "page" : undefined}
   >
     {item.name}
@@ -195,15 +194,15 @@ const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  
+
   const dropdownRef = useRef(null);
   const searchRef = useRef(null);
   const drawerRef = useRef(null);
   const searchInputRef = useRef(null);
-  
+
   const location = useLocation();
   const navigate = useNavigate();
-  
+
   const user = useAuthUser();
   const cartCount = useCartCount();
   const scrolled = useScrolled();
@@ -249,7 +248,7 @@ const Navbar = () => {
     [location.pathname]
   );
 
-  const activeNavItems = useMemo(() => 
+  const activeNavItems = useMemo(() =>
     NAV_ITEMS.map(item => ({ ...item, active: isActive(item.href) })),
     [isActive]
   );
@@ -257,11 +256,10 @@ const Navbar = () => {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
             ? "bg-surface/95 backdrop-blur-md shadow-sm border-b border-border/60"
             : "bg-surface/85 backdrop-blur-md border-b border-border"
-        }`}
+          }`}
         aria-label="Main navigation"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -277,28 +275,28 @@ const Navbar = () => {
               <img
                 src={BrandName}
                 alt={BRAND.name}
-                 className="h-8 sm:h-8 w-1/3 object-contain flex-shrink-0"
+                className="h-8 sm:h-8 w-1/3 object-contain flex-shrink-0"
               />
-              
+
             </Link>
 
             {/* Desktop Nav Links */}
             <div className="hidden lg:flex items-center gap-1 xl:gap-2">
               {activeNavItems.map((item) => (
-                <NavLink 
-                  key={item.name} 
-                  item={item} 
-                  isActive={item.active} 
+                <NavLink
+                  key={item.name}
+                  item={item}
+                  isActive={item.active}
                 />
               ))}
             </div>
 
             {/* Right Actions */}
-            <div className="flex items-center gap-1 sm:gap-2">
+            <div className="flex items-center gap-1 sm:gap-2 shrink-0">
 
               {/* Search — Desktop */}
               <div className="hidden lg:block relative" ref={searchRef}>
-                <form 
+                <form
                   onSubmit={handleSearch}
                   className={`flex items-center transition-all duration-300 ${searchOpen ? "w-52 xl:w-64" : "w-9"}`}
                 >
@@ -316,9 +314,8 @@ const Navbar = () => {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search products..."
-                    className={`pl-8 pr-3 py-1.5 text-sm border border-border rounded-full focus:ring-2 focus:ring-secondary focus:border-primary focus:outline-none transition-all duration-300 bg-background focus:bg-surface text-text ${
-                      searchOpen ? "opacity-100 w-full" : "opacity-0 w-0 pointer-events-none"
-                    }`}
+                    className={`pl-8 pr-3 py-1.5 text-sm border border-border rounded-full focus:ring-2 focus:ring-secondary focus:border-primary focus:outline-none transition-all duration-300 bg-background focus:bg-surface text-text ${searchOpen ? "opacity-100 w-full" : "opacity-0 w-0 pointer-events-none"
+                      }`}
                     aria-label="Search products"
                   />
                   {searchOpen && searchQuery && (
@@ -334,14 +331,7 @@ const Navbar = () => {
                 </form>
               </div>
 
-              {/* Search icon — Mobile/Tablet (opens search overlay) */}
-              <IconButton
-                onClick={() => setIsMenuOpen(true)}
-                label="Open menu"
-                className="lg:hidden"
-              >
-                <Search className="h-5 w-5" />
-              </IconButton>
+
 
               {/* Cart */}
               <Link
@@ -366,14 +356,14 @@ const Navbar = () => {
                     <span className="hidden xl:block max-w-[100px] truncate text-text">
                       {user.fullName}
                     </span>
-                    <ChevronDown 
-                      className={`h-3 w-3 text-textMuted transition-transform ${dropdownOpen ? "rotate-180" : ""}`} 
+                    <ChevronDown
+                      className={`h-3 w-3 text-textMuted transition-transform ${dropdownOpen ? "rotate-180" : ""}`}
                       aria-hidden="true"
                     />
                   </button>
 
                   {dropdownOpen && (
-                    <div 
+                    <div
                       className="absolute right-0 mt-1.5 w-44 bg-surface border border-border rounded-xl shadow-lg overflow-hidden z-50"
                       role="menu"
                     >
@@ -381,16 +371,16 @@ const Navbar = () => {
                         <p className="text-xs text-textMuted">Signed in as</p>
                         <p className="text-sm font-medium text-text truncate">{user.fullName}</p>
                       </div>
-                      <Link 
-                        to="/user/profile" 
+                      <Link
+                        to="/user/profile"
                         className="block px-4 py-2.5 text-sm text-text hover:bg-secondary/20 hover:text-primary transition-colors"
                         onClick={() => setDropdownOpen(false)}
                         role="menuitem"
                       >
                         My Profile
                       </Link>
-                      <Link 
-                        to="/user/orders" 
+                      <Link
+                        to="/user/orders"
                         className="block px-4 py-2.5 text-sm text-text hover:bg-secondary/20 hover:text-primary transition-colors"
                         onClick={() => setDropdownOpen(false)}
                         role="menuitem"
@@ -432,10 +422,12 @@ const Navbar = () => {
               <IconButton
                 onClick={() => setIsMenuOpen(prev => !prev)}
                 label={isMenuOpen ? "Close menu" : "Open menu"}
-                className="lg:hidden"
-                aria-expanded={isMenuOpen}
+                className="lg:hidden shrink-0"
               >
-                {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                {isMenuOpen
+                  ? <X className="h-5 w-5" />
+                  : <Menu className="h-5 w-5" />
+                }
               </IconButton>
             </div>
           </div>
@@ -444,9 +436,8 @@ const Navbar = () => {
 
       {/* Mobile Overlay */}
       <div
-        className={`fixed inset-0 bg-black/40 z-40 lg:hidden transition-opacity duration-300 ${
-          isMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
-        }`}
+        className={`fixed inset-0 bg-black/40 z-40 lg:hidden transition-opacity duration-300 ${isMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+          }`}
         onClick={() => setIsMenuOpen(false)}
         aria-hidden="true"
       />
@@ -454,9 +445,8 @@ const Navbar = () => {
       {/* Mobile Drawer */}
       <div
         ref={drawerRef}
-        className={`fixed top-0 right-0 h-full w-72 sm:w-80 bg-surface z-50 lg:hidden transform transition-transform duration-300 ease-in-out shadow-2xl flex flex-col ${
-          isMenuOpen ? "translate-x-0" : "translate-x-full"
-        }`}
+        className={`fixed top-0 right-0 h-full w-72 sm:w-80 bg-surface z-50 lg:hidden transform transition-transform duration-300 ease-in-out shadow-2xl flex flex-col ${isMenuOpen ? "translate-x-0" : "translate-x-full"
+          }`}
         role="dialog"
         aria-modal="true"
         aria-label="Navigation menu"
@@ -496,11 +486,10 @@ const Navbar = () => {
               <Link
                 key={item.name}
                 to={item.href}
-                className={`flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-colors ${
-                  item.active
+                className={`flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-colors ${item.active
                     ? "text-primary bg-secondary/30"
                     : "text-text hover:text-primary hover:bg-secondary/20"
-                }`}
+                  }`}
                 onClick={() => setIsMenuOpen(false)}
                 aria-current={item.active ? "page" : undefined}
               >
@@ -567,7 +556,7 @@ const Navbar = () => {
       </div>
     </>
   );
-  
+
 };
 
 export default Navbar;
