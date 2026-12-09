@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import api from "../../libs/api";
 import { Link } from "react-router-dom";
 import { Heart, Eye, EyeOff } from "lucide-react";
 import { BRAND } from "../../components/common/brand";
@@ -56,7 +56,6 @@ export default function RegisterPage() {
       setErrors((prev) => ({ ...prev, [name]: "" }));
     }
   };
-  const API = process.env.REACT_APP_API_URL;
   // Handle blur for validation
   const handleBlur = (e) => {
     const { name, value } = e.target;
@@ -107,10 +106,7 @@ export default function RegisterPage() {
           }
         };
 
-        const response = await axios.post(
-          `${API}/api/users/register`,
-          payload
-        );
+        const response = await api.post("/users/register", payload);
 
         console.log("Registration successful:", response.data);
 
@@ -291,10 +287,10 @@ export default function RegisterPage() {
                   onChange={handleChange}
                   onBlur={handleBlur}
                   className={`w-full px-4 py-2.5 text-sm rounded-xl border-2 transition-all focus:outline-none bg-surface text-text ${errors.fullName
-                      ? "border-red-300 bg-red-50 focus:border-red-500"
-                      : touched.fullName && !errors.fullName
-                        ? "border-green-300 bg-green-50 focus:border-green-500"
-                        : "border-border focus:border-primary focus:ring-2 focus:ring-secondary/50"
+                    ? "border-red-300 bg-red-50 focus:border-red-500"
+                    : touched.fullName && !errors.fullName
+                      ? "border-green-300 bg-green-50 focus:border-green-500"
+                      : "border-border focus:border-primary focus:ring-2 focus:ring-secondary/50"
                     }`}
                 />
                 {errors.fullName && (
@@ -315,10 +311,10 @@ export default function RegisterPage() {
                   onChange={handleChange}
                   onBlur={handleBlur}
                   className={`w-full px-4 py-2.5 text-sm rounded-xl border-2 transition-all focus:outline-none bg-surface text-text ${errors.email
-                      ? "border-red-300 bg-red-50 focus:border-red-500"
-                      : touched.email && !errors.email
-                        ? "border-green-300 bg-green-50 focus:border-green-500"
-                        : "border-border focus:border-primary focus:ring-2 focus:ring-secondary/50"
+                    ? "border-red-300 bg-red-50 focus:border-red-500"
+                    : touched.email && !errors.email
+                      ? "border-green-300 bg-green-50 focus:border-green-500"
+                      : "border-border focus:border-primary focus:ring-2 focus:ring-secondary/50"
                     }`}
                 />
                 {errors.email && (
@@ -340,10 +336,10 @@ export default function RegisterPage() {
                     onChange={handleChange}
                     onBlur={handleBlur}
                     className={`w-full px-4 py-2.5 pr-12 text-sm rounded-xl border-2 transition-all focus:outline-none bg-surface text-text ${errors.password
-                        ? "border-red-300 bg-red-50 focus:border-red-500"
-                        : touched.password && !errors.password
-                          ? "border-green-300 bg-green-50 focus:border-green-500"
-                          : "border-border focus:border-primary focus:ring-2 focus:ring-secondary/50"
+                      ? "border-red-300 bg-red-50 focus:border-red-500"
+                      : touched.password && !errors.password
+                        ? "border-green-300 bg-green-50 focus:border-green-500"
+                        : "border-border focus:border-primary focus:ring-2 focus:ring-secondary/50"
                       }`}
                   />
                   <button
@@ -377,10 +373,10 @@ export default function RegisterPage() {
                     onChange={handleChange}
                     onBlur={handleBlur}
                     className={`w-full px-4 py-2.5 pr-12 text-sm rounded-xl border-2 transition-all focus:outline-none bg-surface text-text ${errors.confirmPassword
-                        ? "border-red-300 bg-red-50 focus:border-red-500"
-                        : touched.confirmPassword && !errors.confirmPassword
-                          ? "border-green-300 bg-green-50 focus:border-green-500"
-                          : "border-border focus:border-primary focus:ring-2 focus:ring-secondary/50"
+                      ? "border-red-300 bg-red-50 focus:border-red-500"
+                      : touched.confirmPassword && !errors.confirmPassword
+                        ? "border-green-300 bg-green-50 focus:border-green-500"
+                        : "border-border focus:border-primary focus:ring-2 focus:ring-secondary/50"
                       }`}
                   />
                   <button
@@ -405,8 +401,8 @@ export default function RegisterPage() {
                 type="submit"
                 disabled={isSubmitting}
                 className={`w-full py-3 rounded-xl text-surface font-semibold text-sm transition-all ${isSubmitting
-                    ? "bg-secondary text-textMuted cursor-not-allowed"
-                    : "bg-primary hover:bg-primary/90 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]"
+                  ? "bg-secondary text-textMuted cursor-not-allowed"
+                  : "bg-primary hover:bg-primary/90 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]"
                   }`}
               >
                 {isSubmitting ? (
